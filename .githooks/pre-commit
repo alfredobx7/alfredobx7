@@ -1,0 +1,11 @@
+#!/bin/sh
+
+PROTECTED_BRANCH="main"
+current_branch=$(git symbolic-ref --short HEAD 2>/dev/null)
+
+if [ "$current_branch" = "$PROTECTED_BRANCH" ]; then
+  echo "BLOCKED: committing directly to '$PROTECTED_BRANCH' is not allowed." >&2
+  echo "Why: every change must go through a pull request, so nothing lands on '$PROTECTED_BRANCH' unreviewed." >&2
+  echo "Do instead: create a branch with 'git switch -c <branch-name>', commit there, push the branch and open a pull request." >&2
+  exit 1
+fi
