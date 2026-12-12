@@ -1,0 +1,12 @@
+#!/bin/sh
+
+PROTECTED_REF="refs/heads/main"
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+  if [ "$remote_ref" = "$PROTECTED_REF" ]; then
+    echo "BLOCKED: pushing to '$PROTECTED_REF' is not allowed." >&2
+    echo "Why: '$PROTECTED_REF' only changes by merging a reviewed pull request on GitHub." >&2
+    echo "Do instead: push your own branch with 'git push -u origin <branch-name>' and open a pull request." >&2
+    exit 1
+  fi
+done
