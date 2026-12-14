@@ -34,3 +34,14 @@ Local hooks can be changed or removed, so they are not enough on their own. Also
 2. Commit on the branch
 3. `git push -u origin <branch-name>`
 4. Open a pull request on GitHub and merge it there
+
+## Contribution snake
+
+`.github/workflows/contribution-snake.yml` draws a snake that eats the contribution graph. It runs every night, on every push to `main`, and by hand from the Actions tab ("Run workflow").
+
+- The animations are pushed to the `output` branch, never to `main`. That branch only holds the generated files and is overwritten on every run, so never commit to it by hand.
+- `README.md` loads `github-snake-dark.svg` or `github-snake.svg` from that branch, depending on the visitor's light or dark theme.
+- Colors are set in the `outputs` lines of the workflow: `color_snake` and five `color_dots` (no contributions first, then low to high).
+- The actions are pinned to exact commits for safety: `Platane/snk/svg-only` v3.5.0 (`d8f6715`) and `crazy-max/ghaction-github-pages` v5.1.0 (`80cf0dd`). To update, look up the new tag's commit and replace the full SHA in the workflow.
+- The `output` branch only exists after the first run. If the snake is missing after a merge, open the Actions tab and click "Run workflow". If the run fails to push and the repository belongs to an organization, check that the organization allows workflows to write.
+- GitHub pauses scheduled workflows in public repos after 60 days without activity. Pushes to `main` count as activity. If it was paused anyway, open the Actions tab and click "Enable workflow".
