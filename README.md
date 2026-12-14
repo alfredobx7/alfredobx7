@@ -5,5 +5,13 @@
 </p>
 
 <p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/alfredobx7/alfredobx7/output/github-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/alfredobx7/alfredobx7/output/github-snake.svg" />
+    <img src="https://raw.githubusercontent.com/alfredobx7/alfredobx7/output/github-snake.svg" width="100%" alt="A snake eating Alfredo's GitHub contribution graph" />
+  </picture>
+</p>
+
+<p align="center">
   <img src="https://skillicons.dev/icons?i=python,html,css,vercel,supabase,linux,docker" alt="Python, HTML, CSS, Vercel, Supabase, Linux, Docker" />
 </p>
