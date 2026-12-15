@@ -79,7 +79,7 @@ class MonthLabelsTest(unittest.TestCase):
 
 class DecorateTest(unittest.TestCase):
     def test_adds_month_and_weekday_labels(self):
-        result = decorate(fake_snake_svg(2), "dark", MONDAY_2026_12_14, glow=False)
+        result = decorate(fake_snake_svg(2), "dark", MONDAY_2026_12_14)
         labels = re.findall(r'<text class="lbl"[^>]*>(\w+)</text>', result)
         self.assertIn("Jan", labels)
         self.assertEqual(labels[-3:], ["Mon", "Wed", "Fri"])
@@ -88,13 +88,9 @@ class DecorateTest(unittest.TestCase):
         result = widen_canvas(fake_snake_svg(2))
         self.assertIn('viewBox="-48 -40 912 200" width="912" height="200"', result)
 
-    def test_glow_is_only_added_when_asked(self):
-        self.assertIn("drop-shadow", decorate(fake_snake_svg(2), "dark", MONDAY_2026_12_14, glow=True))
-        self.assertNotIn("drop-shadow", decorate(fake_snake_svg(2), "dark", MONDAY_2026_12_14, glow=False))
-
     def test_label_color_follows_theme(self):
-        self.assertIn("fill:#8b949e", decorate(fake_snake_svg(2), "dark", MONDAY_2026_12_14, glow=False))
-        self.assertIn("fill:#59636e", decorate(fake_snake_svg(2), "light", MONDAY_2026_12_14, glow=False))
+        self.assertIn("fill:#8b949e", decorate(fake_snake_svg(2), "dark", MONDAY_2026_12_14))
+        self.assertIn("fill:#59636e", decorate(fake_snake_svg(2), "light", MONDAY_2026_12_14))
 
     def test_svg_without_viewbox_is_rejected(self):
         with self.assertRaises(ValueError):
@@ -111,7 +107,7 @@ class DecorateTest(unittest.TestCase):
 
     def test_svg_without_cells_is_rejected(self):
         with self.assertRaises(ValueError):
-            decorate('<svg viewBox="0 0 1 1" width="1" height="1"><style></style></svg>', "dark", MONDAY_2026_12_14, glow=False)
+            decorate('<svg viewBox="0 0 1 1" width="1" height="1"><style></style></svg>', "dark", MONDAY_2026_12_14)
 
 
 if __name__ == "__main__":

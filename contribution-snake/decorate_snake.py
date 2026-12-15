@@ -17,7 +17,6 @@ EXTRA_SPACE_LEFT = 32
 EXTRA_SPACE_TOP = 8
 LABEL_FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"
 LABEL_COLORS = {"dark": "#8b949e", "light": "#59636e"}
-GLOW_CSS = ".s{filter:drop-shadow(0 0 3px var(--cs)) drop-shadow(0 0 8px var(--cs))}"
 
 CELL_PATTERN = re.compile(r'<rect class="c[^"]*" x="(-?[\d.]+)" y="(-?[\d.]+)"')
 VIEWBOX_PATTERN = re.compile(r'<svg viewBox="(-?[\d.]+) (-?[\d.]+) ([\d.]+) ([\d.]+)" width="[\d.]+" height="[\d.]+"')
@@ -96,20 +95,19 @@ def label_css(theme):
     return f".lbl{{font:10px {LABEL_FONT};fill:{LABEL_COLORS[theme]}}}"
 
 
-def decorate(svg, theme, today, glow):
+def decorate(svg, theme, today):
     cells = read_grid_cells(svg)
     if not cells:
         raise ValueError("The snake SVG has no contribution cells to label.")
-    styles = label_css(theme) + (GLOW_CSS if glow else "")
+    styles = label_css(theme)
     decorated = widen_canvas(svg).replace("</style>", styles + "</style>", 1)
     return decorated.replace("</svg>", label_elements(week_start_of_each_column(cells, today)) + "</svg>", 1)
 
 
 def parse_arguments():
-    parser = argparse.ArgumentParser(description="Add month and weekday labels, and optional glow, to a Platane/snk SVG.")
+    parser = argparse.ArgumentParser(description="Add month and weekday labels to a Platane/snk SVG.")
     parser.add_argument("svg_path", type=Path)
     parser.add_argument("--theme", choices=sorted(LABEL_COLORS), required=True)
-    parser.add_argument("--glow", action="store_true")
     parser.add_argument("--today", type=date.fromisoformat, default=datetime.now(timezone.utc).date())
     return parser.parse_args()
 
@@ -117,7 +115,7 @@ def parse_arguments():
 def main():
     arguments = parse_arguments()
     svg = arguments.svg_path.read_text(encoding="utf-8")
-    decorated = decorate(svg, arguments.theme, arguments.today, arguments.glow)
+    decorated = decorate(svg, arguments.theme, arguments.today)
     arguments.svg_path.write_text(decorated, encoding="utf-8")
 
 
