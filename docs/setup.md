@@ -35,14 +35,16 @@ Local hooks can be changed or removed, so they are not enough on their own. Also
 3. `git push -u origin <branch-name>`
 4. Open a pull request on GitHub and merge it there
 
-## Contribution snake
+## Profile images
 
-`.github/workflows/contribution-snake.yml` draws a snake that eats the contribution graph. It runs every night, on every push to `main`, and by hand from the Actions tab ("Run workflow").
+`.github/workflows/profile-images.yml` draws the dashboard and a snake that eats the contribution graph. It runs every night, on every push to `main`, and by hand from the Actions tab ("Run workflow").
 
-- The animations are pushed to the `output` branch, never to `main`. That branch only holds the generated files and is overwritten on every run, so never commit to it by hand.
-- `README.md` loads `github-snake-dark.svg` or `github-snake.svg` from that branch, depending on the visitor's light or dark theme.
-- Colors are set in the `outputs` lines of the workflow: `color_snake` and five `color_dots` (no contributions first, then low to high). The current theme is red neon with a cyan snake.
-- After drawing, `contribution-snake/decorate_snake.py` adds month labels (placed like GitHub's graph, on the first week that starts in each month), Mon/Wed/Fri labels and a neon glow around the snake. Run its tests with `python -m unittest` from the `contribution-snake` folder.
+- The images are pushed to the `output` branch, never to `main`. That branch only holds the generated files and is overwritten on every run, so never commit to it by hand.
+- `README.md` loads the dark or light version of each image from that branch, depending on the visitor's light or dark theme.
+- Snake colors are set in the `outputs` lines of the workflow: `color_snake` and five `color_dots` (no contributions first, then low to high). The theme is the red of the code card, with a white snake in dark mode and a black one in light mode.
+- After drawing, `contribution-snake/decorate_snake.py` adds month labels (placed like GitHub's graph, on the first week that starts in each month) and Mon/Wed/Fri labels. Run its tests with `python -m unittest` from the `contribution-snake` folder.
+- Dashboard: `profile-dashboard/fetch_profile.py` gets all contribution days and the latest public events from GitHub, and `dashboard.py` fills them into the layout `dashboard.svg`. Change texts and sizes in `dashboard.svg`, and colors in `THEMES` in `dashboard.py`. Run the tests with `python -m unittest` from the `profile-dashboard` folder.
+- If a step fails, nothing is published and the previous images stay on the profile.
 - The actions are pinned to exact commits for safety: `actions/checkout` v7.0.1 (`3d3c42e`), `Platane/snk/svg-only` v3.5.0 (`d8f6715`) and `crazy-max/ghaction-github-pages` v5.1.0 (`80cf0dd`). To update, look up the new tag's commit and replace the full SHA in the workflow.
-- The `output` branch only exists after the first run. If the snake is missing after a merge, open the Actions tab and click "Run workflow". If the run fails to push and the repository belongs to an organization, check that the organization allows workflows to write.
+- The `output` branch only exists after the first run. If an image is missing after a merge, open the Actions tab and click "Run workflow". If the run fails to push and the repository belongs to an organization, check that the organization allows workflows to write.
 - GitHub pauses scheduled workflows in public repos after 60 days without activity. Pushes to `main` count as activity. If it was paused anyway, open the Actions tab and click "Enable workflow".
