@@ -5,6 +5,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
 
+from dashboard import HOME_TIMEZONE
+
 
 def call_github(path, body=None):
     request = Request(
@@ -30,7 +32,8 @@ def calendar_field(year):
     return f"year{year}: contributionsCollection({period}) {{ {days} }}"
 
 
-def fetch_contributions(username, today):
+def fetch_contributions(username, now):
+    today = now.astimezone(HOME_TIMEZONE).date()
     active_years = query_user(username, "contributionsCollection { contributionYears }")
     first_year = min(active_years["contributionsCollection"]["contributionYears"], default=today.year)
     calendars = query_user(username, " ".join(map(calendar_field, range(first_year, today.year + 1))))
@@ -46,7 +49,7 @@ def fetch_contributions(username, today):
 def main():
     username, output_path = sys.argv[1:]
     profile = {
-        "contributions": fetch_contributions(username, datetime.now(timezone.utc).date()),
+        "contributions": fetch_contributions(username, datetime.now(timezone.utc)),
         "events": call_github(f"/users/{username}/events/public?per_page=100"),
     }
     Path(output_path).write_text(json.dumps(profile), encoding="utf-8")
