@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 504" width="880" height="504">
+  <style>
+:root { --panel:#0a0a0a;--border:#262626;--text:#f0f0f0;--muted:#8f8f8f;--accent:#ff4d2e }
+text {
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+  fill: var(--text);
+}
+.panel {
+  fill: var(--panel);
+  stroke: var(--border);
+}
+.welcome,
+.subtitle {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+.welcome {
+  font-size: 22px;
+  font-weight: 600;
+}
+.subtitle {
+  font-size: 15px;
+  fill: var(--muted);
+}
+.title {
+  font-size: 13px;
+  letter-spacing: 1px;
+  fill: var(--muted);
+}
+.muted {
+  font-size: 14px;
+  fill: var(--muted);
+}
+.record {
+  font-size: 44px;
+  font-weight: 700;
+}
+.entry {
+  font-size: 16px;
+}
+.line {
+  animation: light-up 0.4s ease-out backwards;
+}
+.verb {
+  fill: var(--accent);
+}
+.repository {
+  font-weight: 700;
+}
+.cursor {
+  fill: var(--accent);
+  animation: blink 1.1s steps(1) infinite;
+}
+@keyframes light-up {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+  }
+}
+  </style>
+  <rect class="panel" x="0.5" y="0.5" width="879" height="91" rx="10"/>
+  <text x="24" y="43" class="welcome">Welcome to Alfredo's Hub</text>
+  <text x="24" y="68" class="subtitle">Explore what I'm building and learning</text>
+  <rect class="panel" x="0.5" y="108.5" width="281" height="131" rx="10"/>
+  <text x="24" y="142" class="title">STREAK</text>
+  <text x="24" y="194" class="record">20</text>
+  <text x="24" y="220" class="muted">days in a row, my longest</text>
+  <rect class="panel" x="299.5" y="108.5" width="281" height="131" rx="10"/>
+  <text x="323" y="142" class="title">BEST DAY</text>
+  <text x="323" y="194" class="record">63</text>
+  <text x="323" y="220" class="muted">contributions on Dec 23, 2026</text>
+  <rect class="panel" x="598.5" y="108.5" width="281" height="131" rx="10"/>
+  <text x="622" y="142" class="title">THIS YEAR</text>
+  <text x="622" y="194" class="record">910</text>
+  <text x="622" y="220" class="muted">contributions in 2026</text>
+  <rect class="panel" x="0.5" y="256.5" width="879" height="247" rx="10"/>
+  <text x="24" y="290" class="title">LATEST ACTIVITY</text>
+  <g class="line" style="animation-delay:0.30s"><text x="24" y="328" class="entry">&gt; <tspan class="verb">merged</tspan> PR #37 in <tspan class="repository">NoSlop-setup</tspan></text><text x="856" y="328" class="muted" text-anchor="end">Dec 26</text></g><g class="line" style="animation-delay:0.55s"><text x="24" y="360" class="entry">&gt; <tspan class="verb">merged</tspan> PR #36 in <tspan class="repository">NoSlop-setup</tspan></text><text x="856" y="360" class="muted" text-anchor="end">Dec 26</text></g><g class="line" style="animation-delay:0.80s"><text x="24" y="392" class="entry">&gt; <tspan class="verb">merged</tspan> PR #35 in <tspan class="repository">NoSlop-setup</tspan></text><text x="856" y="392" class="muted" text-anchor="end">Dec 26</text></g><g class="line" style="animation-delay:1.05s"><text x="24" y="424" class="entry">&gt; <tspan class="verb">merged</tspan> PR #34 in <tspan class="repository">NoSlop-setup</tspan></text><text x="856" y="424" class="muted" text-anchor="end">Dec 26</text></g><g class="line" style="animation-delay:1.30s"><text x="24" y="456" class="entry">&gt; <tspan class="verb">merged</tspan> PR #33 in <tspan class="repository">NoSlop-setup</tspan></text><text x="856" y="456" class="muted" text-anchor="end">Dec 26</text></g>
+  <rect class="cursor" x="24" y="475" width="9" height="16"/>
+</svg>
